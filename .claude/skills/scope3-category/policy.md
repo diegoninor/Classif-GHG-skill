@@ -2,7 +2,6 @@
 
 Replace each "(not set)" with your company's decision. Lines left as "(not set)" are
 ignored, and the skill uses the Standard's defaults. Delete nothing; add lines if you need them.
-`policy.example.md` shows a finished example for a fictional company.
 
 ## Boundary
 - Consolidation approach: (not set)

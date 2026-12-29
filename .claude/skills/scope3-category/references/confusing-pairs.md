@@ -8,7 +8,8 @@ Where the source adds a condition, the condition is stated.
   steam, heat or cooling is Scope 2. The use of purchased products is never Scope 3 for
   the buyer. [Cat 1 and cat 2 text, section 5.5]
 - Upstream emissions of those fuels and electricity, and T&D losses, are category 3.
-  [Table 5.4, Table 5.5]
+  [Table 5.4, Table 5.5] The Scope 2 Guidance (2015) was not checked for T&D losses, and some
+  practitioners report them differently; say so if the user asks.
 - A utility that buys power and resells it reports the resold generation in category 3.
   An end user does not. [Table 5.5]
 
@@ -47,10 +48,11 @@ Where the source adds a condition, the condition is stated.
 ## 5 vs 12: waste
 - Waste from the company's own operations, treated by third parties: category 5.
   Treatment in the company's own facilities: Scope 1/2. [Cat 5 text]
-- Sold products at the end of their life: category 12. Including their packaging is the usual reading, not an explicit rule in the text I checked.
-  [Cat 12 text]
+- Sold products at the end of their life: category 12. [Cat 12 text] Including their
+  packaging is the usual reading; the Standard text does not state it explicitly.
 - Packaging bought with purchased goods is part of those goods (category 1) while it enters;
-  when the company disposes of it as waste, category 5.
+  when the company disposes of it as waste, category 5. This is the usual reading, not a
+  rule stated in the Standard text.
 - Recycling: report recovery of the waste in 5 or 12, not the recycling process itself;
   no avoided-emissions credits in the inventory. [Box 5.6]
 

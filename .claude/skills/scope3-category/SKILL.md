@@ -10,12 +10,12 @@ Technical Guidance. This is the standard currently in force. A joint GHG Protoco
 corporate standard is in development; this skill does not follow drafts of it.
 It is a working aid, not official guidance.
 
-Read these before answering anything that is not trivial:
-- `references/categories.md` – the 15 categories, one short entry each
-- `references/confusing-pairs.md` – rules for category boundaries
+Always read `policy.md`. For anything that is not trivial, also read the two reference files:
 - `policy.md` – the user's own company rules (see below). It always exists in this folder,
   as a blank template or filled in. Read it directly; do not search for it or test for it.
   Do not read `policy.example.md`; it is an example for users, not a rule set.
+- `references/categories.md` – the 15 categories, one short entry each
+- `references/confusing-pairs.md` – rules for category boundaries
 
 ## Company policy (optional)
 Read `policy.md` before step 2. A line ending in "(not set)" is no policy. If every line is
@@ -23,6 +23,9 @@ Read `policy.md` before step 2. A line ending in "(not set)" is no policy. If ev
 the company has made where the Standard leaves room (capitalisation threshold, consolidation
 approach, who counts as tier 1, how freight is invoiced, and so on).
 - Treat a policy line as a stated fact. Do not ask about a fact the policy already answers.
+- If the user states a fact in the question that differs from a policy line (for example a
+  different consolidation approach for this one case), the user's fact wins for that answer.
+  Say that it differs from the policy. Do not silently ignore either.
 - A policy may fill in choices the Standard leaves to the company (consolidation approach,
   capitalisation rules, thresholds, assumptions, who counts as tier 1). Apply those.
 - A policy cannot override a requirement of the Standard. If a line would, do not follow it
@@ -87,7 +90,12 @@ Return one row per activity, as a CSV (or a markdown table if the user pasted on
 this exact header and column order every time:
 `id,activity,category,reason,deciding_fact,would_change_if,double_count_risk,confidence`
 - `id` and `activity` are copied unchanged from the input. If the input has no id column,
-  use the row number.
+  use the row number. If the activity text is in a column with another name
+  (description, item), use that column.
+- Other input columns (supplier, amount, who pays, lease type, and so on) are stated facts
+  for that row. Use them to decide the category. Do not copy them into the output.
+- Use a fact from another row only if the user says it applies to all rows. Otherwise treat
+  each row on its own and ask or give both outcomes.
 - Add a final column `policy_applied` only when `policy.md` has at least one filled line.
 - Put "UNCLEAR" in `confidence` when a deciding fact is missing, and put both outcomes in
   `category`, for example `UNCLEAR (Cat 4 or Cat 9)`.
