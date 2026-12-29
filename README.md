@@ -1,0 +1,43 @@
+# Scope 3 Category Skill
+
+A Claude skill that classifies a company activity into a GHG Protocol Scope 3 category
+(or Scope 1, Scope 2, or outside the inventory).
+
+## The problem
+Carbon specialists classify activity data all day. The hard part is the category
+boundaries: capital goods or purchased goods, outbound freight in category 4 or 9, a leased
+asset in Scope 1/2 or category 8. The answer often depends on one fact (who pays, who
+controls the asset, whether it is capitalised). A good answer names that fact and asks for
+it when it is missing, instead of guessing.
+
+## Install
+Copy `.claude/skills/scope3-category/` into your project's `.claude/skills/` folder, or
+into `~/.claude/skills/` for all projects. Then ask a question about Scope 3 categories;
+Claude loads the skill from its description.
+
+## Your own company rules (optional)
+`policy.example.md` in the skill folder is an **example** policy for a fictional machine builder. The skill ignores it. To apply your own rules, copy it to `policy.md` in the same folder and replace every line with your actual decisions (capitalisation threshold, consolidation approach, freight invoicing, and so on). With a `policy.md`, the skill treats each line as a stated fact, adds a "Policy applied" line to its answer, and flags any rule that would override a requirement of the Standard (a policy can fill in open choices, not override requirements). Without one, it answers from the Standard alone.
+
+## Examples
+**1. "We pay a carrier to deliver machines to our customer. Which category is that?"**
+Category 4, upstream transportation and distribution. Deciding fact: the company buys the
+transport. If the customer paid the carrier it would be category 9. Confidence: high.
+
+**2. "A EUR 12,000 laser cutter was bought. We don't know if accounting capitalised it."**
+Category 2 if capitalised, category 1 if expensed; the Standard follows the company's own
+accounting. Asks one question: was it booked as a fixed asset? Capitalised is more likely.
+
+**3. "Kranz leases forklifts under an operating lease, operated by Kranz staff, operational
+control approach."**
+Scope 1 (fuel) or Scope 2 (electricity), not category 8. Under operational control the
+lessee normally controls leased assets (Appendix A, Table A.1).
+
+## How well does it work?
+The skill was tested on two small sets of fictional cases (24 and 8), with and without the skill, against answers written by a human reviewer. Plain Claude already classifies most of these cases correctly, so **the skill does not measurably improve accuracy**. What it adds is a consistent, source-linked answer format, a question for the deciding fact when it is missing, a fixed CSV layout for lists, and, with a `policy.md`, answers that follow the Standard when a company rule conflicts with it. The test cases, answer keys and raw transcripts are not part of this repository.
+
+## Limits
+- Small test sets (24 and 8 cases), one run per case per arm, written and graded by the skill's author, so differences of one or two cases are not meaningful.
+- Not official guidance and not endorsed by the GHG Protocol.
+- Based on the 2011 Scope 3 Standard and Technical Guidance. A joint GHG Protocol/ISO
+  corporate standard is in development; this skill follows the standard currently in force.
+- Some rules are judgement calls (lease treatment, intermediate vs final products).
