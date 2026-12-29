@@ -16,7 +16,7 @@ into `~/.claude/skills/` for all projects. Then ask a question about Scope 3 cat
 Claude loads the skill from its description.
 
 ## Your own company rules (optional)
-`policy.example.md` in the skill folder is an **example** policy for a fictional machine builder. The skill ignores it. To apply your own rules, copy it to `policy.md` in the same folder and replace every line with your actual decisions (capitalisation threshold, consolidation approach, freight invoicing, and so on). With a `policy.md`, the skill treats each line as a stated fact, adds a "Policy applied" line to its answer, and flags any rule that would override a requirement of the Standard (a policy can fill in open choices, not override requirements). Without one, it answers from the Standard alone.
+`policy.md` in the skill folder is a **blank template**. Open it and replace each "(not set)" with your company's decision (capitalisation threshold, consolidation approach, freight invoicing, and so on). `policy.example.md` shows a finished policy for a fictional machine builder; the skill ignores it. With filled lines in `policy.md`, the skill treats each as a stated fact, adds a "Policy applied" line to its answer, and flags any rule that would override a requirement of the Standard (a policy can fill in open choices, not override requirements). With the blank template, it answers from the Standard alone. Don't commit a filled-in policy to a public repository.
 
 ## Examples
 **1. "We pay a carrier to deliver machines to our customer. Which category is that?"**

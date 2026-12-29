@@ -1,8 +1,7 @@
-> **EXAMPLE ONLY.** This file shows what a company policy looks like, using a fictional
-> machine builder. The skill does NOT read this file. To use a policy: copy it to
-> `policy.md` in this folder and replace every line with your company's actual rules.
-> Delete lines you have no rule for; the skill then uses the Standard's default and asks
-> when a deciding fact is missing.
+> **EXAMPLE ONLY.** A filled-in policy for a fictional machine builder. The skill does
+> not read this file. To use your own rules, edit `policy.md` in this folder (a blank template)
+> and replace every "(not set)" with your actual decisions. Lines you leave as "(not set)" are
+> ignored.
 
 # Example company policy: Kranz Maschinenbau GmbH (fictional)
 

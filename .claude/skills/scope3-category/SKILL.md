@@ -13,11 +13,13 @@ It is a working aid, not official guidance.
 Read these before answering anything that is not trivial:
 - `references/categories.md` – the 15 categories, one short entry each
 - `references/confusing-pairs.md` – rules for category boundaries
-- `policy.md` – the user's own company rules, **only if this file exists** (see below).
-  Do not read `policy.example.md`; it is a template for users, not a rule set.
+- `policy.md` – the user's own company rules (see below). It always exists in this folder,
+  as a blank template or filled in. Read it directly; do not search for it or test for it.
+  Do not read `policy.example.md`; it is an example for users, not a rule set.
 
 ## Company policy (optional)
-If `policy.md` exists in this skill folder, read it before step 2. Each line is a decision
+Read `policy.md` before step 2. A line ending in "(not set)" is no policy. If every line is
+"(not set)", treat it as no policy at all (see the last bullet). Each filled line is a decision
 the company has made where the Standard leaves room (capitalisation threshold, consolidation
 approach, who counts as tier 1, how freight is invoiced, and so on).
 - Treat a policy line as a stated fact. Do not ask about a fact the policy already answers.
@@ -28,8 +30,9 @@ approach, who counts as tier 1, how freight is invoiced, and so on).
   section it departs from, and say the result may not conform to the Standard unless the
   deviation or exclusion is disclosed and justified in the company's report.
 - If the policy is silent, use the Standard's default and ask when a deciding fact is missing.
-- If `policy.md` does not exist, answer from the Standard alone. Do not mention policy,
-  `policy.md`, or "Standard defaults" anywhere in the answer: no sentence, no note, no column.
+- If `policy.md` has no filled lines, answer from the Standard alone. Do not mention policy,
+  `policy.md`, "(not set)" or "Standard defaults" anywhere in the answer: no sentence, no
+  note, no column.
 
 ## Workflow
 
@@ -74,7 +77,7 @@ Do not ask more than one question. Do not ask about facts that do not change the
 - **What would change the answer:** the fact that would move it to another category
 - **Double-counting risk:** which other category could also capture it, and how to avoid that
 - **Confidence:** high, medium or low
-- **Policy applied:** only when `policy.md` exists. Quote the policy line used, or write
+- **Policy applied:** only when `policy.md` has at least one filled line. Quote the policy line used, or write
   "none, Standard default". Add a conflict note if the policy departs from the Standard.
 
 Keep it short. No lecture on the category definitions.
@@ -85,7 +88,7 @@ this exact header and column order every time:
 `id,activity,category,reason,deciding_fact,would_change_if,double_count_risk,confidence`
 - `id` and `activity` are copied unchanged from the input. If the input has no id column,
   use the row number.
-- Add a final column `policy_applied` only when `policy.md` exists.
+- Add a final column `policy_applied` only when `policy.md` has at least one filled line.
 - Put "UNCLEAR" in `confidence` when a deciding fact is missing, and put both outcomes in
   `category`, for example `UNCLEAR (Cat 4 or Cat 9)`.
 - Quote any field that contains a comma.

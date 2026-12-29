@@ -2,5 +2,4 @@ tests/runs/
 tests/runs_round2/
 tests/runs_csv/
 tests/runs_csv_fix/
-.claude/skills/scope3-category/policy.md
 tests/
